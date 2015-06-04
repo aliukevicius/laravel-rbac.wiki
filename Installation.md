@@ -73,3 +73,22 @@ Route::get('permissions', function(){
     // ....
 });
 ```
+
+Publish vendor assets if you haven't done it during installation `php artisan vendor:publish`
+
+Go to `config/laravel-rbac.php` and change `routePermissionChecking` to `false` to disable permission checking
+
+```php
+    // ...
+    'routePermissionChecking'   => false,
+    // ...
+```
+
+Go to `yourproject.com/roles` and create some user roles.
+
+Generate permission list by going to `yourproject.com/permissions` and pressing `Refresh permission list` or run this command `php artisan laravel-rbac:update-permission-list`
+
+In the same `yourproject.com/permissions` page add permissions for the roles and save them.
+
+
+Change `routePermissionChecking` back to `true`. And that's it. Permission checking has been set up.
