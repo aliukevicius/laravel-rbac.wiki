@@ -33,7 +33,7 @@ For route to have permissions check it should have a Controller, name (`as` attr
 
 ```php
 Route::group(['middleware' => 'checkPermission'], function(){
-    Route::resource('test', 'TestController);
+    Route::resource('test', 'TestController');
     
     Route::get('permissions', [
         'as' => 'test.permissions',
