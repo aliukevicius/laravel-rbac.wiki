@@ -21,17 +21,26 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
 
 ```
 
-## Assigning/removing roles for the user
+## Assigning roles for the user
 ```php
 $roleService = App::make('Aliukevicius\LaravelRbac\Services\RoleService');
 
-// Assigning roles
 $roleService->attachRole($userId, 1); // assign role with ID 1
 $roleService->attachRole($userId, [1, 2, 5]); // assign roles with IDs 1, 2, 5
 
-// Removing roles
+$roleService->attachRoleByName($userId, 'role1'); // assign 'role1' role
+$roleService->attachRoleByName($userId, ['role1', 'role2']) // assign 'role1' and 'role2' roles
+```
+
+## Removing roles from user
+```php 
+$roleService = App::make('Aliukevicius\LaravelRbac\Services\RoleService');
+
 $roleService->detachRole($userId, 1); // remove role with ID 1
 $roleService->detachRole($userId, [1, 2, 5]); // remove roles with IDs 1, 2, 5
+
+$roleService->detachRoleByName($userId, 'role1'); // remove role with name 'role1'
+$roleService->detachRoleByName($userId, ['role1', 'role2']); // remove roles with names 'role1' and 'role2'
 ```
 
 ## Get all user roles
