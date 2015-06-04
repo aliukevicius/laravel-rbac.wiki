@@ -1,5 +1,6 @@
-If you have installed this package as described in [Installation](Installation) then for simple usage you don't need to do anything else.
+If you have installed this package as described in [Installation](/aliukevicius/laravel-rbac/wiki/Installation) then for simple usage you don't need to do anything else.
 
+For how to check authenticated users roles and etc. go to [ActiveUser](/aliukevicius/laravel-rbac/wiki/ActiveUser)
 
 ## Role relationship for the user
 
