@@ -1,3 +1,5 @@
+## Installation
+
 Via Composer
 ``` 
 composer require 'aliukevicius/laravel-rbac:dev-master'
