@@ -41,14 +41,14 @@ Route::group(['middleware' => 'checkPermission'], function(){
     ]);
 });
 
-Route::resource('test', 'TestController);
+Route::resource('test', 'TestController');
 
 Route::get('permissions', [
     'as' => 'test.permissions',
     'uses' => 'TestController@permissions'
     'middleware' => 'checkPermission'
 ]);
-Route::resource('test', 'TestController, ['middleware' => 'checkPermission']);
+Route::resource('test', 'TestController', ['middleware' => 'checkPermission']);
 ```
 
 Permissions doesn't work with closure routes or routes which has no name (`as` attribute) assigned to it. Route without `checkPermission` middleware will also not have permission checking.
